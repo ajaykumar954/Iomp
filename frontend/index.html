@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Tracker - Real-Time Bus Tracking</title>
+    <meta name="description" content="Real-time public transport tracking for small cities">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Optimized for low-bandwidth -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- Manifest for PWA support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4ECDC4">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">🚌 Transport Tracker</h1>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Route Selection -->
+            <section class="route-section">
+                <h2>Select Route</h2>
+                <div class="route-cards" id="routeCards">
+                    <!-- Route cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Active Route Info -->
+            <section class="active-route" id="activeRouteSection" style="display: none;">
+                <div class="route-header">
+                    <h2 id="activeRouteName">Select a route to see live tracking</h2>
+                    <button class="refresh-btn" id="refreshBtn" onclick="refreshData()">🔄</button>
+                </div>
+                
+                <!-- Bus Stops -->
+                <div class="stops-container" id="stopsContainer">
+                    <!-- Bus stops will be populated by JavaScript -->
+                </div>
+
+                <!-- Live Buses -->
+                <div class="buses-section">
+                    <h3>Active Buses</h3>
+                    <div class="buses-container" id="busesContainer">
+                        <!-- Active buses will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <p>❌ Unable to fetch data. Please check your connection and try again.</p>
+                <button onclick="location.reload()">Reload</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made for small cities • Optimized for low-bandwidth</p>
+            <div class="footer-info">
+                <span id="lastUpdate">Last updated: --:--</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Loading transport data...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

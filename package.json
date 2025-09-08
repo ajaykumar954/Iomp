@@ -1,0 +1,18 @@
+{
+  "name": "transport-tracker-mvp",
+  "version": "1.0.0",
+  "description": "Real-Time Public Transport Tracking for Small Cities - MVP",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "install-deps": "npm install && cd backend && npm install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["public-transport", "gps-tracking", "real-time", "small-cities"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
