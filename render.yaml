@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: transport-tracker-mvp
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: API_UPDATE_INTERVAL
+        value: 30000
+      - key: SIMULATION_ENABLED
+        value: true
