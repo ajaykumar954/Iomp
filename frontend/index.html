@@ -14,6 +14,9 @@
     <!-- Manifest for PWA support -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#4ECDC4">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
@@ -77,6 +80,8 @@
             </div>
         </footer>
     </div>
+    <div id="routeSelector"></div>
+    <div id="map" style="height:500px; width:100%;"></div>
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -85,5 +90,5 @@
     </div>
 
     <script src="script.js"></script>
-</body>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyXXXXXXX"></script></body>
 </html>

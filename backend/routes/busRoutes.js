@@ -6,29 +6,47 @@ const { v4: uuidv4 } = require('uuid');
 let busRoutes = [
   {
     id: '1',
-    name: 'City Center - Railway Station',
-    routeNumber: 'R1',
+    name: 'Secunderabad → Charminar',
+    routeNumber: 'TSRTC-1',
     stops: [
-      { id: '1', name: 'City Center', latitude: 30.7333, longitude: 76.7794 },
-      { id: '2', name: 'Mall Road', latitude: 30.7400, longitude: 76.7850 },
-      { id: '3', name: 'University', latitude: 30.7500, longitude: 76.7900 },
-      { id: '4', name: 'Hospital', latitude: 30.7600, longitude: 76.7950 },
-      { id: '5', name: 'Railway Station', latitude: 30.7700, longitude: 76.8000 }
+      { id: '1', name: 'Secunderabad Junction', latitude: 17.4399, longitude: 78.4983 },
+      { id: '2', name: 'Paradise Circle', latitude: 17.4435, longitude: 78.4804 },
+      { id: '3', name: 'Tank Bund', latitude: 17.4239, longitude: 78.4738 },
+      { id: '4', name: 'Afzalgunj', latitude: 17.3700, longitude: 78.4800 },
+      { id: '5', name: 'Charminar', latitude: 17.3616, longitude: 78.4747 }
     ],
-    color: '#FF6B6B',
+    color: '#FF5733',
     isActive: true
   },
+
   {
     id: '2',
-    name: 'Market - IT Park',
-    routeNumber: 'R2',
+    name: 'Hitech City → Koti',
+    routeNumber: 'TSRTC-2',
     stops: [
-      { id: '6', name: 'Main Market', latitude: 30.7200, longitude: 76.7700 },
-      { id: '7', name: 'Bus Stand', latitude: 30.7300, longitude: 76.7750 },
-      { id: '8', name: 'IT Park Gate', latitude: 30.7450, longitude: 76.7880 },
-      { id: '9', name: 'IT Park Center', latitude: 30.7480, longitude: 76.7920 }
+      { id: '6', name: 'Hitech City', latitude: 17.4435, longitude: 78.3772 },
+      { id: '7', name: 'Madhapur', latitude: 17.4483, longitude: 78.3915 },
+      { id: '8', name: 'Jubilee Hills', latitude: 17.4316, longitude: 78.4070 },
+      { id: '9', name: 'Panjagutta', latitude: 17.4260, longitude: 78.4520 },
+      { id: '10', name: 'Lakdikapul', latitude: 17.4030, longitude: 78.4620 },
+      { id: '11', name: 'Koti', latitude: 17.3850, longitude: 78.4867 }
     ],
-    color: '#4ECDC4',
+    color: '#33A1FF',
+    isActive: true
+  },
+
+  {
+    id: '3',
+    name: 'LB Nagar → Mehdipatnam',
+    routeNumber: 'TSRTC-3',
+    stops: [
+      { id: '12', name: 'LB Nagar', latitude: 17.3450, longitude: 78.5520 },
+      { id: '13', name: 'Dilsukhnagar', latitude: 17.3688, longitude: 78.5247 },
+      { id: '14', name: 'Malakpet', latitude: 17.3731, longitude: 78.4900 },
+      { id: '15', name: 'Nampally', latitude: 17.3925, longitude: 78.4716 },
+      { id: '16', name: 'Mehdipatnam', latitude: 17.3984, longitude: 78.4380 }
+    ],
+    color: '#28B463',
     isActive: true
   }
 ];

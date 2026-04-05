@@ -419,3 +419,21 @@ body {
         color: black !important;
     }
 }
+#routeSelector {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.route-btn {
+  padding: 8px 14px;
+  border: none;
+  background: #eee;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.route-btn.active {
+  background: #007bff;
+  color: white;
+}

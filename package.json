@@ -10,16 +10,23 @@
     "build": "npm install && cd backend && npm install",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["public-transport", "gps-tracking", "real-time", "small-cities"],
+  "keywords": [
+    "public-transport",
+    "gps-tracking",
+    "real-time",
+    "small-cities"
+  ],
   "author": "ByteMechanic24",
   "license": "MIT",
   "engines": {
     "node": ">=16.0.0"
   },
   "dependencies": {
-    "express": "^4.18.2",
+    "@react-google-maps/api": "^2.20.8",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "socket.io-client": "^4.8.3",
     "uuid": "^9.0.1"
   },
   "devDependencies": {

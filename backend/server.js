@@ -4,7 +4,7 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
@@ -17,6 +17,9 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 const busRoutes = require('./routes/busRoutes');
 const trackingRoutes = require('./routes/trackingRoutes');
 const scheduleRoutes = require('./routes/scheduleRoutes');
+const gpsSimulation = require('./simulation');
+gpsSimulation.start();   // 🚀 START SIMULATION
+
 
 // API Routes
 app.use('/api/buses', busRoutes);

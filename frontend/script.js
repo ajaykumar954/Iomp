@@ -1,3 +1,4 @@
+
 // Transport Tracker JavaScript - Optimized for low-bandwidth
 class TransportTracker {
     constructor() {
@@ -83,19 +84,21 @@ class TransportTracker {
     }
 
     async selectRoute(route) {
-        // Update UI
-        document.querySelectorAll('.route-card').forEach(card => {
-            card.classList.remove('active');
-        });
-        event.target.closest('.route-card').classList.add('active');
-        
-        this.selectedRoute = route;
-        document.getElementById('activeRouteName').textContent = `${route.routeNumber}: ${route.name}`;
-        document.getElementById('activeRouteSection').style.display = 'block';
-        
-        // Load route data
-        await this.loadRouteData(route.id);
-    }
+    document.querySelectorAll('.route-card').forEach(card => {
+        card.classList.remove('active');
+    });
+
+    event.target.closest('.route-card').classList.add('active');
+    
+    this.selectedRoute = route;
+    document.getElementById('activeRouteName').textContent = `${route.routeNumber}: ${route.name}`;
+    document.getElementById('activeRouteSection').style.display = 'block';
+    
+    await this.loadRouteData(route.id);
+
+    // 🔥 ADD THIS LINE
+    loadRouteOnMap(route);
+}
 
     async loadRouteData(routeId) {
         try {
@@ -333,4 +336,169 @@ if ('serviceWorker' in navigator) {
             .then(registration => console.log('SW registered: ', registration))
             .catch(registrationError => console.log('SW registration failed: ', registrationError));
     });
+}
+// ================= MAP + ROAD ROUTES =================
+
+// Initialize map
+const map = L.map("map").setView([17.385, 78.486], 13);
+
+// Tile layer
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+// Bus icon
+const busIcon = L.icon({
+  iconUrl: "https://img.icons8.com/color/48/bus.png",
+  iconSize: [35, 35],
+});
+
+// Fetch routes from your backend
+fetch("http://localhost:5000/api/buses")
+  .then(res => res.json())
+  .then(data => {
+    const routes = data.data;
+
+    routes.forEach(route => {
+      drawRoute(route);
+    });
+  });
+
+// Draw route + movement
+function drawRoute(route) {
+  const validStops = route.stops.filter(
+  stop => stop.latitude && stop.longitude
+);
+// ===== NEW: LOAD ONLY SELECTED ROUTE =====
+function loadRouteOnMap(route) {
+
+  // Clear map before loading new route
+  map.eachLayer(layer => {
+    if (layer instanceof L.Marker || layer instanceof L.Polyline) {
+      map.removeLayer(layer);
+    }
+  });
+
+  // Re-add tile layer
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  const validStops = route.stops.filter(
+    stop => stop.latitude && stop.longitude
+  );
+
+  if (validStops.length < 2) {
+    alert("Invalid route data");
+    return;
+  }
+
+  const coords = validStops
+    .map(stop => `${stop.longitude},${stop.latitude}`)
+    .join(";");
+
+  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+    .then(res => res.json())
+    .then(data => {
+
+      if (!data.routes || data.routes.length === 0) {
+        alert("Route not available");
+        return;
+      }
+
+      const routeCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+
+      L.polyline(routeCoords, {
+        color: route.color,
+        weight: 6
+      }).addTo(map);
+
+      map.fitBounds(L.polyline(routeCoords).getBounds());
+
+      route.stops.forEach(stop => {
+        L.marker([stop.latitude, stop.longitude])
+          .addTo(map)
+          .bindPopup(stop.name);
+      });
+
+      createBuses(routeCoords);
+    })
+    .catch(() => {
+      alert("Route failed to load");
+    });
+}
+if (validStops.length < 2) {
+  console.error("Invalid stops in route:", route);
+  alert("Route data is invalid (check coordinates)");
+  return;
+}
+
+const coords = validStops
+  .map(stop => `${stop.longitude},${stop.latitude}`)
+  .join(";");
+
+  fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+  .then(res => {
+    if (!res.ok) throw new Error("OSRM API failed");
+    return res.json();
+  })
+  .then(data => {
+
+    if (!data.routes || data.routes.length === 0) {
+      throw new Error("No route found");
+    }
+      const routeCoords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+
+      // Draw road path
+      L.polyline(routeCoords, {
+        color: route.color,
+        weight: 5
+      }).addTo(map);
+
+      // Add stops
+      route.stops.forEach(stop => {
+        L.marker([stop.latitude, stop.longitude])
+          .addTo(map)
+          .bindPopup(stop.name);
+      });
+
+      // Create moving buses
+      createBuses(routeCoords);
+    });
+    
+}
+
+
+// Create buses
+function createBuses(routeCoords) {
+  const buses = [
+    { id: "bus-001", index: 0 },
+    { id: "bus-002", index: 40 }
+  ];
+
+  buses.forEach(bus => {
+    bus.marker = L.marker(routeCoords[bus.index], { icon: busIcon }).addTo(map);
+  });
+
+  setInterval(() => {
+    buses.forEach(bus => {
+      bus.index++;
+
+      if (bus.index >= routeCoords.length) bus.index = 0;
+
+      bus.marker.setLatLng(routeCoords[bus.index]);
+
+      updateBusUI(bus.id, bus.index);
+    });
+  }, 1000);
+}
+
+// Update your existing UI cards
+function updateBusUI(busId, index) {
+  const card = document.querySelector(`[data-bus="${busId}"]`);
+  if (!card) return;
+
+  const speed = Math.floor(Math.random() * 20) + 20;
+
+  const speedEl = card.querySelector(".speed");
+  const stopEl = card.querySelector(".next-stop");
+
+  if (speedEl) speedEl.innerText = `Speed: ${speed} km/h`;
+  if (stopEl) stopEl.innerText = `Next Stop: ${Math.floor(index / 40) + 1}`;
 }
