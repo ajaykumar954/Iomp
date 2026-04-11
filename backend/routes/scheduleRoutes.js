@@ -66,7 +66,38 @@ let schedules = [
         frequency: 35
       }
     }
+  },
+  {
+  id: 'schedule-3',
+  routeId: '3',
+  routeNumber: 'R3',
+  weekdays: {
+    firstBus: '06:00',
+    lastBus: '22:00',
+    frequency: 20,
+    peakHourFrequency: 12,
+    peakHours: [
+      { start: '08:00', end: '10:00' },
+      { start: '17:00', end: '19:00' }
+    ]
+  },
+  weekends: {
+    firstBus: '07:00',
+    lastBus: '21:00',
+    frequency: 25,
+    peakHourFrequency: 15,
+    peakHours: [
+      { start: '09:00', end: '11:00' }
+    ]
+  },
+  specialDays: {
+    holidays: {
+      firstBus: '08:00',
+      lastBus: '20:00',
+      frequency: 30
+    }
   }
+}
 ];
 
 // Helper function to check if current time is peak hour

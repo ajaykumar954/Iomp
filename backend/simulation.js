@@ -9,72 +9,103 @@ class GPSSimulation {
         this.buses = this.initializeBuses();
     }
 
-    getSimulationRoutes() {
-        return [
-            {
-                id: '1',
-                routeNumber: 'R1',
-                stops: [
-                    { id: '1', name: 'City Center', latitude: 30.7333, longitude: 76.7794 },
-                    { id: '2', name: 'Mall Road', latitude: 30.7400, longitude: 76.7850 },
-                    { id: '3', name: 'University', latitude: 30.7500, longitude: 76.7900 },
-                    { id: '4', name: 'Hospital', latitude: 30.7600, longitude: 76.7950 },
-                    { id: '5', name: 'Railway Station', latitude: 30.7700, longitude: 76.8000 }
-                ]
-            },
-            {
-                id: '2',
-                routeNumber: 'R2',
-                stops: [
-                    { id: '6', name: 'Main Market', latitude: 30.7200, longitude: 76.7700 },
-                    { id: '7', name: 'Bus Stand', latitude: 30.7300, longitude: 76.7750 },
-                    { id: '8', name: 'IT Park Gate', latitude: 30.7450, longitude: 76.7880 },
-                    { id: '9', name: 'IT Park Center', latitude: 30.7480, longitude: 76.7920 }
-                ]
-            }
-        ];
-    }
+getSimulationRoutes() {
+    return [
+        {
+            id: '1',
+            routeNumber: 'TSRTC-1',
+            stops: [
+                { id: '1', name: 'Secunderabad', latitude: 17.4399, longitude: 78.4983 },
+                { id: '2', name: 'Paradise', latitude: 17.4435, longitude: 78.4890 },
+                { id: '3', name: 'Begumpet', latitude: 17.4447, longitude: 78.4620 },
+                { id: '4', name: 'Lakdikapul', latitude: 17.4035, longitude: 78.4626 },
+                { id: '5', name: 'Charminar', latitude: 17.3616, longitude: 78.4747 }
+            ]
+        },
+        {
+            id: '2',
+            routeNumber: 'TSRTC-2',
+            stops: [
+                { id: '6', name: 'Hitech City', latitude: 17.4435, longitude: 78.3772 },
+                { id: '7', name: 'Madhapur', latitude: 17.4483, longitude: 78.3915 },
+                { id: '8', name: 'Jubilee Hills', latitude: 17.4239, longitude: 78.4070 },
+                { id: '9', name: 'Punjagutta', latitude: 17.4290, longitude: 78.4530 },
+                { id: '10', name: 'Koti', latitude: 17.3850, longitude: 78.4867 }
+            ]
+        },
+        {
+            id: '3',
+            routeNumber: 'TSRTC-3',
+            stops: [
+                { id: '11', name: 'LB Nagar', latitude: 17.3450, longitude: 78.5520 },
+                { id: '12', name: 'Dilsukhnagar', latitude: 17.3688, longitude: 78.5247 },
+                { id: '13', name: 'Malakpet', latitude: 17.3731, longitude: 78.4983 },
+                { id: '14', name: 'Nampally', latitude: 17.3920, longitude: 78.4700 },
+                { id: '15', name: 'Mehdipatnam', latitude: 17.3960, longitude: 78.4390 }
+            ]
+        }
+    ];
+}
 
-    initializeBuses() {
-        return [
-            {
-                id: 'bus-001',
-                routeId: '1',
-                routeNumber: 'R1',
-                currentStopIndex: 0,
-                direction: 1, // 1 for forward, -1 for backward
-                progress: 0, // 0 to 1 between current and next stop
-                speed: 25,
-                capacity: 40,
-                currentOccupancy: this.randomBetween(15, 35),
-                status: 'in_service'
-            },
-            {
-                id: 'bus-002',
-                routeId: '1',
-                routeNumber: 'R1',
-                currentStopIndex: 3,
-                direction: 1,
-                progress: 0.7,
-                speed: 20,
-                capacity: 40,
-                currentOccupancy: this.randomBetween(20, 38),
-                status: 'in_service'
-            },
-            {
-                id: 'bus-003',
-                routeId: '2',
-                routeNumber: 'R2',
-                currentStopIndex: 1,
-                direction: 1,
-                progress: 0.3,
-                speed: 30,
-                capacity: 35,
-                currentOccupancy: this.randomBetween(10, 25),
-                status: 'in_service'
-            }
-        ];
-    }
+   initializeBuses() {
+    const buses = [
+        {
+            id: 'bus-001',
+            routeId: '1',
+            routeNumber: 'TSRTC-1',
+            currentStopIndex: 0,
+            direction: 1,
+            progress: 0,
+            speed: 25,
+            capacity: 40,
+            currentOccupancy: this.randomBetween(15, 35),
+            status: 'in_service'
+        },
+        {
+            id: 'bus-002',
+            routeId: '2',
+            routeNumber: 'TSRTC-2',
+            currentStopIndex: 1,
+            direction: 1,
+            progress: 0.3,
+            speed: 30,
+            capacity: 35,
+            currentOccupancy: this.randomBetween(10, 25),
+            status: 'in_service'
+        },
+        {
+            id: 'bus-003',
+            routeId: '3',
+            routeNumber: 'TSRTC-3',
+            currentStopIndex: 0,
+            direction: 1,
+            progress: 0,
+            speed: 28,
+            capacity: 45,
+            currentOccupancy: this.randomBetween(10, 30),
+            status: 'in_service'
+        }
+    ];
+
+    // 🔥 VERY IMPORTANT: SET INITIAL LOCATION
+    buses.forEach(bus => {
+        const route = this.routes.find(r => r.id === bus.routeId);
+        if (!route) return;
+
+        const stop = route.stops[bus.currentStopIndex];
+
+        bus.currentLocation = {
+            latitude: stop.latitude,
+            longitude: stop.longitude,
+            timestamp: new Date().toISOString()
+        };
+
+        bus.nextStopId = route.stops[bus.currentStopIndex + 1]?.id || stop.id;
+        bus.estimatedArrival = new Date(Date.now() + 2 * 60000).toISOString();
+    });
+
+    return buses;
+}
 
     start() {
         if (this.isRunning) {
@@ -241,16 +272,21 @@ class GPSSimulation {
 
     // Method to get buses for specific route
     getBusesByRoute(routeId) {
-        return this.buses
-            .filter(bus => bus.routeId === routeId)
-            .map(bus => ({
-                ...bus,
-                currentLocation: {
-                    ...bus.currentLocation,
-                    timestamp: new Date().toISOString()
-                }
-            }));
-    }
+    console.log("Requested Route ID:", routeId);
+
+    return this.buses
+        .filter(bus => {
+            console.log("Bus Route ID:", bus.routeId);
+            return String(bus.routeId) === String(routeId);
+        })
+        .map(bus => ({
+            ...bus,
+            currentLocation: {
+                ...bus.currentLocation,
+                timestamp: new Date().toISOString()
+            }
+        }));
+}
 
     // Add a new bus to simulation (for testing)
     addBus(routeId, busConfig = {}) {
